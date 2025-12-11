@@ -1,14 +1,13 @@
 package hr.fer.zemris.optjava.dz13.config;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
 public final class ConfigLoader {
-    public static Config loadConfig(String path) throws IOException, FileNotFoundException {
+    public static Config loadConfig(String path) throws IOException {
         Scanner sc = new Scanner(new File(path));
         Map<String, String> map = new HashMap<>();
 
