@@ -31,6 +31,7 @@ public final class ConfigLoader {
                 Double.parseDouble(map.get("mutationProbability")),
                 Double.parseDouble(map.get("crossoverProbability")),
                 Double.parseDouble(map.get("plagiarismPenalty")),
+                Integer.parseInt(map.get("maxSimulationSteps")),
                 Long.parseLong(map.get("randomSeed"))
         );
     }

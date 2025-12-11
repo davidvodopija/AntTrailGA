@@ -12,5 +12,6 @@ public record Config(int maxGenerations,
                      double mutationProbability,
                      double crossoverProbability,
                      double plagiarismPenalty,
+                     int maxSimulationSteps,
                      long randomSeed) {
 }
