@@ -1,6 +1,7 @@
 package hr.fer.zemris.optjava.dz13.gp.tree;
 
 import hr.fer.zemris.optjava.dz13.config.Config;
+import hr.fer.zemris.optjava.dz13.gp.GPUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,12 +59,12 @@ public class RandomTreeGenerator {
         for (int depth = 2; depth <= config.maxTreeInitializationDepth(); ++depth) {
 
             // FIll half with full trees
-            for (int i = 0; i < numTrees / numDepths * 2; ++i) {
+            for (int i = 0; i < numTrees / (numDepths * 2); ++i) {
                 rampedHalfAndHalf.add(generateTree(depth, true));
             }
 
             // Half with grow trees
-            for (int i = 0; i < numTrees / numDepths * 2; ++i) {
+            for (int i = 0; i < numTrees / (numDepths * 2); ++i) {
                 rampedHalfAndHalf.add(generateTree(depth, false));
             }
         }
@@ -71,17 +72,17 @@ public class RandomTreeGenerator {
         return rampedHalfAndHalf;
     }
 
-    private Node generateTree(int depth, boolean full) {
+    public Node generateTree(int depth, boolean full) {
         if (depth <= 0) {
-            return pickRandomNode(terminalNodes);
+            return GPUtils.pickRandom(terminalNodes, rand).copy();
         }
 
         Node root;
 
         if (full) {
-            root = pickRandomNode(functionNodes);
+            root = GPUtils.pickRandom(functionNodes, rand).copy();
         } else {
-            root = pickRandomNode(allNodes);
+            root = GPUtils.pickRandom(allNodes, rand).copy();
         }
 
         for (int i = 0; i < root.getNumberOfChildren(); ++i) {
@@ -89,9 +90,5 @@ public class RandomTreeGenerator {
         }
 
         return root;
-    }
-
-    private Node pickRandomNode(List<Node> candidates) {
-        return candidates.get(rand.nextInt(candidates.size())).copy();
     }
 }

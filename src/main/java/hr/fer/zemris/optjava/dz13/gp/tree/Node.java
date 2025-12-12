@@ -10,7 +10,7 @@ public interface Node {
     void setChild(int index, Node child);
 
     int countNodes();
-    int getDepth();
+    int getHeight();
 
     Node copy();
 

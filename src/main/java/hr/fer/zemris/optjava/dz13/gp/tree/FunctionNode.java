@@ -52,17 +52,17 @@ public abstract class FunctionNode implements Node {
     }
 
     @Override
-    public int getDepth() {
+    public int getHeight() {
         if (children == null) {
             throw new NullPointerException("Children is null!");
         }
 
-        int maxDepth = 0;
+        int maxHeight = 0;
         for (Node child : children) {
-            maxDepth = Math.max(child.getDepth(), maxDepth);
+            maxHeight = Math.max(child.getHeight(), maxHeight);
         }
 
-        return maxDepth + 1;
+        return maxHeight + 1;
     }
 
     @Override

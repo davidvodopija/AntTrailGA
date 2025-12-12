@@ -22,8 +22,8 @@ public abstract class TerminalNode implements Node {
     }
 
     @Override
-    public int getDepth() {
-        return 1;
+    public int getHeight() {
+        return 0;
     }
 
     @Override
