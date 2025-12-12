@@ -50,4 +50,11 @@ public class WorldMap {
         return totalFoodAmount;
     }
 
+    public int  getWidth() {
+        return width;
+    }
+    public int getHeight() {
+        return height;
+    }
+
 }

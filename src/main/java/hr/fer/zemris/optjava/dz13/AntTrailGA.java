@@ -7,12 +7,16 @@ import hr.fer.zemris.optjava.dz13.gp.Individual;
 import hr.fer.zemris.optjava.dz13.gp.Population;
 import hr.fer.zemris.optjava.dz13.gp.operators.*;
 import hr.fer.zemris.optjava.dz13.gp.tree.RandomTreeGenerator;
+import hr.fer.zemris.optjava.dz13.gui.AntTrailWindow;
 import hr.fer.zemris.optjava.dz13.logging.Logger;
 import hr.fer.zemris.optjava.dz13.model.WorldMapLoader;
 import hr.fer.zemris.optjava.dz13.simulation.SimulationRunner;
+import hr.fer.zemris.optjava.dz13.simulation.SimulationStep;
 
+import javax.swing.*;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.util.List;
 import java.util.Random;
 
 public class AntTrailGA {
@@ -109,6 +113,12 @@ public class AntTrailGA {
             throw new RuntimeException(e);
         }
 
+        List<SimulationStep> history = simulationRunner.runAndRecord(globalBest.getRoot(), worldMapLoader.createWorldMap());
+
+        SwingUtilities.invokeLater(() -> {
+            AntTrailWindow frame = new AntTrailWindow(worldMapLoader.createWorldMap(), history);
+            frame.setVisible(true);
+        });
     }
 
     static void evaluatePopulation(Population population, SimulationRunner simulationRunner, WorldMapLoader mapLoader) {
